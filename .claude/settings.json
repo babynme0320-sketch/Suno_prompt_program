@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e ' *)",
+      "Bash(cd \"/Users/och/.claude/projects/-Volumes-SK-2TB-CODING-PROGRAM-Suno---------0522------------------/memory/\")",
+      "Bash(cat MEMORY.md)",
+      "Bash(awk -F: '$1<5341 || $1>5740')",
+      "Bash(python3 /tmp/split_app.py)",
+      "Bash(cat src/data/genres.js src/data/artist-presets.js src/data/lyrics-database.js src/data/lyrics-templates.js src/data/lyrics-keywords.js src/data/lyrics-vocab.js src/core/state.js src/core/dom.js src/utils/helpers.js src/audio/synth.js src/features/prompt.js src/features/lyrics.js src/features/playlist.js src/ui/panels.js src/main.js)",
+      "Bash(node --check /tmp/combined.js)"
+    ]
+  }
+}

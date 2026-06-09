@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suno AI 음악 프롬프트 자동 생성기</title>
+    <meta
+      name="description"
+      content="음악을 잘 몰라도 클릭 몇 번으로 Suno AI 스타일 프롬프트를 쉽고 완벽하게 생성해보세요. 장르, 보컬, BPM, 악기, 분위기 최적화 가이드 제공."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-glow"></div>
+    <div class="container">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="logo-area">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM16 11.5L11 15V8L16 11.5Z"
+              fill="currentColor"
+            />
+            <path
+              class="logo-wave-1"
+              d="M12 2C9.3 2 6.8 3.1 5 4.9"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path
+              class="logo-wave-2"
+              d="M12 22C14.7 22 17.2 20.9 19 19.1"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <h1>Suno AI <span>Prompt Wizard</span></h1>
+        </div>
+        <p class="subtitle">
+          음악 전문 지식이 없어도 클릭만으로 Suno AI가 좋아하는 완벽한 스타일 프롬프트를 생성합니다.
+        </p>
+      </header>
+
+      <!-- Main Workspace Grid -->
+      <main class="app-workspace">
+        <!-- Left Panel: Main Genre Selection -->
+        <section class="panel genre-panel" aria-labelledby="genre-title">
+          <h2 id="genre-title" class="panel-title">
+            <span class="icon">🎷</span> 1. 대표 장르 선택
+          </h2>
+
+          <!-- Artist "Feel" Presets -->
+          <div class="artist-preset-block">
+            <h3 class="artist-preset-title">
+              🎤 아티스트 느낌 프리셋 <span class="badge">클릭 시 자동 세팅</span>
+            </h3>
+            <p class="artist-preset-desc">
+              좋아하는 가수의 시그니처 느낌을 음색·악기·프로덕션 키워드로 재현합니다. Suno는 가수
+              이름을 차단하므로 '느낌'만 반영돼요. (클릭하면 아래 장르·세부 태그가 자동 선택됩니다)
+            </p>
+            <div class="artist-preset-pool" id="artist-preset-pool"></div>
+          </div>
+
+          <div class="genre-grid" id="genre-selector">
+            <button
+              class="genre-card active"
+              draggable="true"
+              data-genre="jazz"
+              id="btn-genre-jazz"
+            >
+              <div class="genre-icon">🎷</div>
+              <div class="genre-info">
+                <h3>재즈 (Jazz)</h3>
+                <p>스윙, 보사노바, 로파이 재즈 등 감성적인 사운드</p>
+              </div>
+            </button>
+            <button class="genre-card" draggable="true" data-genre="ballad" id="btn-genre-ballad">
+              <div class="genre-icon">🎹</div>
+              <div class="genre-info">
+                <h3>발라드 (Ballad)</h3>
+                <p>서정적인 피아노, 풍성한 오케스트라와 애절한 멜로디</p>
+              </div>
+            </button>
+            <button class="genre-card" draggable="true" data-genre="pop" id="btn-genre-pop">
+              <div class="genre-icon">🎸</div>
+              <div class="genre-info">
+                <h3>팝 (Pop)</h3>
+                <p>대중적이고 캐치한 멜로디, 댄스 팝 및 신스팝</p>
+              </div>
+            </button>
+            <button class="genre-card" draggable="true" data-genre="rock" id="btn-genre-rock">
+              <div class="genre-icon">⚡</div>
+              <div class="genre-info">
+                <h3>락/메탈 (Rock/Metal)</h3>
+                <p>강렬한 일렉트릭 기타, 에너제틱한 드럼 비트</p>
+              </div>
+            </button>
+            <button class="genre-card" draggable="true" data-genre="rnb" id="btn-genre-rnb">
+              <div class="genre-icon">🕯️</div>
+              <div class="genre-info">
+                <h3>R&B/소울 (R&B/Soul)</h3>
+                <p>그루비한 베이스라인, 소울풀하고 감각적인 분위기</p>
+              </div>
+            </button>
+            <button class="genre-card" draggable="true" data-genre="hiphop" id="btn-genre-hiphop">
+              <div class="genre-icon">🎤</div>
+              <div class="genre-info">
+                <h3>힙합 (Hip-Hop)</h3>
+                <p>트랩 비트, 붐뱁 비트와 래핑 중심의 리듬</p>
+              </div>
+            </button>
+            <button
+              class="genre-card"
+              draggable="true"
+              data-genre="electronic"
+              id="btn-genre-electronic"
+            >
+              <div class="genre-icon">🎧</div>
+              <div class="genre-info">
+                <h3>일렉트로닉 (EDM)</h3>
+                <p>퓨처 베이스, 하우스, 신스웨이브 등 미래적인 비트</p>
+              </div>
+            </button>
+            <button
+              class="genre-card"
+              draggable="true"
+              data-genre="acoustic"
+              id="btn-genre-acoustic"
+            >
+              <div class="genre-icon">🍃</div>
+              <div class="genre-info">
+                <h3>어쿠스틱/포크 (Acoustic)</h3>
+                <p>통기타와 따스한 감성, 인디 밴드 스타일</p>
+              </div>
+            </button>
+            <button class="genre-card" draggable="true" data-genre="trot" id="btn-genre-trot">
+              <div class="genre-icon">🏮</div>
+              <div class="genre-info">
+                <h3>트로트/국악 (Traditional)</h3>
+                <p>경쾌한 리듬의 트로트, 국악 악기와의 동양적 퓨전</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <div class="resizer" id="resizer-left" title="마우스로 드래그하여 패널 너비 조절"></div>
+
+        <!-- Center Panel: Sub-options (Vibe, Vocals, Tempo, Instruments, Mood, plus expanded categories) -->
+        <section class="panel options-panel" aria-labelledby="options-title">
+          <h2 id="options-title" class="panel-title">
+            <span class="icon">✨</span> 2. 세부 요소 커스텀
+          </h2>
+
+          <div class="options-scroll-container">
+            <!-- Category: Sub-genre -->
+            <div class="option-group" id="group-subgenre">
+              <h3>세부 스타일 / 서브 장르 <span class="badge">1개 선택 권장</span></h3>
+              <div class="tag-pool" id="pool-subgenre"></div>
+            </div>
+
+            <!-- Category: Vocals (Basic) -->
+            <div class="option-group" id="group-vocals">
+              <h3>보컬 구성 및 성별 <span class="badge">1개 선택 권장</span></h3>
+              <div class="tag-pool" id="pool-vocals"></div>
+            </div>
+
+            <!-- Category: Vocal Tones (New Detailed Tones) -->
+            <div class="option-group" id="group-vocaltexture">
+              <h3>보컬 음색 & 디테일 기교 <span class="badge">복수 선택 가능</span></h3>
+              <div class="tag-pool" id="pool-vocaltexture"></div>
+            </div>
+
+            <!-- Category: Tempo (BPM) -->
+            <div class="option-group" id="group-tempo">
+              <h3>템포 (BPM / 속도) <span class="badge">1개 선택 권장</span></h3>
+              <div class="tag-pool" id="pool-tempo"></div>
+            </div>
+
+            <!-- Category: Rhythm & Beats (New Detailed Rhythm) -->
+            <div class="option-group" id="group-rhythmbeats">
+              <h3>리듬 & 비트 구조 <span class="badge">1개 선택 권장</span></h3>
+              <div class="tag-pool" id="pool-rhythmbeats"></div>
+            </div>
+
+            <!-- Category: Key Instruments -->
+            <div class="option-group" id="group-instruments">
+              <h3>주요 구성 악기 <span class="badge">복수 선택 가능</span></h3>
+              <div class="tag-pool" id="pool-instruments"></div>
+            </div>
+
+            <!-- Category: Mood & Atmosphere -->
+            <div class="option-group" id="group-mood">
+              <h3>음악의 분위기 <span class="badge">복수 선택 가능</span></h3>
+              <div class="tag-pool" id="pool-mood"></div>
+            </div>
+
+            <!-- Category: Era & Production (New Production Style) -->
+            <div class="option-group" id="group-productionera">
+              <h3>음향 믹싱 & 시대 스타일 <span class="badge">복수 선택 가능</span></h3>
+              <div class="tag-pool" id="pool-productionera"></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="resizer" id="resizer-right" title="마우스로 드래그하여 패널 너비 조절"></div>
+
+        <!-- Right Panel: Live Prompt Console & Interactive Lyrics Wizard -->
+        <section class="panel console-panel" aria-labelledby="console-title">
+          <h2 id="console-title" class="panel-title">
+            <span class="icon">🎛️</span> 3. 프롬프트 결과물
+          </h2>
+
+          <div class="console-box">
+            <!-- Text Area showing the generated prompt -->
+            <div class="prompt-output-container">
+              <div class="output-header">
+                <span class="tag-label">Suno Style of Music (스타일 입력란 용)</span>
+                <div class="char-counter" id="char-counter">0 / 200자</div>
+              </div>
+              <textarea
+                id="prompt-output"
+                readonly
+                placeholder="위에서 요소를 선택하시면 영문 스타일 프롬프트가 자동 생성됩니다..."
+              ></textarea>
+
+              <div class="output-warning" id="output-warning" style="display: none">
+                ⚠️ 권장 글자 수(200자)를 초과했습니다! 일부 태그를 해제하거나 아래 자동 최적화를
+                활성화하세요.
+              </div>
+            </div>
+
+            <!-- Auto-Optimizer Controls -->
+            <div class="optimizer-control">
+              <label class="toggle-switch" for="toggle-optimizer">
+                <input type="checkbox" id="toggle-optimizer" checked />
+                <span class="slider"></span>
+              </label>
+              <div class="optimizer-info">
+                <span class="optimizer-title">프롬프트 자동 최적화 (Auto-Trim)</span>
+                <span class="optimizer-desc"
+                  >200자 초과 시 덜 중요한 태그를 자동으로 숨겨 규격을 맞춥니다.</span
+                >
+              </div>
+            </div>
+
+            <div class="optimizer-control">
+              <label class="toggle-switch" for="toggle-restrained">
+                <input type="checkbox" id="toggle-restrained" />
+                <span class="slider"></span>
+              </label>
+              <div class="optimizer-info">
+                <span class="optimizer-title">절제된 멜로디 유지 (Restrained Melody)</span>
+                <span class="optimizer-desc"
+                  >곡 후반부에 과장된 전개를 줄이고 초반부의 절제되고 정돈된 멜로디를 일관되게
+                  유지하도록 지시합니다.</span
+                >
+              </div>
+            </div>
+
+            <div class="optimizer-control">
+              <label class="toggle-switch" for="toggle-calm-verse">
+                <input type="checkbox" id="toggle-calm-verse" />
+                <span class="slider"></span>
+              </label>
+              <div class="optimizer-info">
+                <span class="optimizer-title">차분한 벌스 도입 (Calm Verse)</span>
+                <span class="optimizer-desc"
+                  >벌스(Verse) 부분에서 곡이 과도하게 웅장해지는 것을 방지하고, 도입부와 벌스를
+                  조용하고 나긋하게 전개하도록 지시합니다.</span
+                >
+              </div>
+            </div>
+            <div class="optimizer-control">
+              <label class="toggle-switch" for="toggle-human-vocal">
+                <input type="checkbox" id="toggle-human-vocal" checked />
+                <span class="slider"></span>
+              </label>
+              <div class="optimizer-info">
+                <span class="optimizer-title">휴먼 보컈 (Human Vocal)</span>
+                <span class="optimizer-desc"
+                  >AI티를 줄이는 프롬프트를 자동으로 추가합니다. 특히 고음부와 파워풀 구간에서
+                  화려한 인공 처리를 억제하고 날 것의 생동감을 유도합니다.</span
+                >
+              </div>
+            </div>
+            <!-- Actions -->
+            <div class="action-buttons">
+              <button class="btn btn-primary" id="btn-copy" aria-label="프롬프트 복사">
+                <svg
+                  class="btn-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>복사하기</span>
+              </button>
+              <button
+                class="btn btn-outline"
+                id="btn-add-to-playlist-style"
+                aria-label="트랙에 스타일 추가"
+              >
+                <span>➕ 트랙에 스타일 추가</span>
+              </button>
+              <button class="btn btn-secondary" id="btn-preview" aria-label="선택 분위기 미리 듣기">
+                <svg
+                  class="btn-icon play-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <svg
+                  class="btn-icon stop-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  style="display: none"
+                >
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                </svg>
+                <span>분위기 미리듣기</span>
+              </button>
+            </div>
+
+            <!-- Music visualizer animation when preview is playing -->
+            <div class="visualizer-container" id="visualizer-container" style="display: none">
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <span class="preview-playing-text">오디오 프리뷰 합성 재생 중...</span>
+            </div>
+
+            <!-- Helper: Lucky Draw (Randomizer) & Reset -->
+            <div class="extra-tool-box">
+              <button class="btn btn-outline btn-block" id="btn-random-genre">
+                <span>🎲 현재 장르 내 전체 랜덤 조합</span>
+              </button>
+              <button class="btn btn-outline btn-block" id="btn-random-unselected">
+                <span>🎲 선택 항목 제외하고 랜덤 채우기</span>
+              </button>
+              <button class="btn btn-outline btn-block" id="btn-random">
+                <span>🎲 전체 장르 무작위 조합</span>
+              </button>
+              <button class="btn btn-outline btn-block" id="btn-reset">
+                <span>🔄 선택 전체 초기화</span>
+              </button>
+            </div>
+
+            <!-- Helper: Interactive Lyrics Theme Builder -->
+            <div class="lyrics-helper">
+              <h3>💡 가사 주제 아이디어 위자드 (Lyrics Theme)</h3>
+              <p class="helper-desc">
+                대분류와 무드(중분류)를 선택하고 세부 소재(소분류)를 클릭하여 감성 가사 주제를
+                생성하세요.
+              </p>
+
+              <div class="lyrics-wizard-selectors">
+                <div class="select-group">
+                  <label for="lyrics-category">대분류 (주제)</label>
+                  <select id="lyrics-category">
+                    <option value="love">사랑 & 이별 (Love)</option>
+                    <option value="life">일상 & 위로 (Daily Life)</option>
+                    <option value="passion">열정 & 청춘 (Passion)</option>
+                    <option value="solitude">고독 & 새벽 (Solitude)</option>
+                    <option value="fantasy">판타지 & 우주 (Fantasy)</option>
+                    <option value="nature">계절 & 자연 (Seasons & Nature)</option>
+                  </select>
+                </div>
+                <div class="select-group">
+                  <label for="lyrics-subcategory">중분류 (무드)</label>
+                  <select id="lyrics-subcategory">
+                    <!-- Dynamically populated -->
+                  </select>
+                </div>
+              </div>
+
+              <div class="lyrics-wizard-keywords">
+                <div
+                  class="keywords-header"
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-bottom: 0.35rem;
+                  "
+                >
+                  <label style="margin-bottom: 0">소분류 (상세 소재 - 1~4개 선택)</label>
+                  <button
+                    type="button"
+                    id="btn-reroll-keywords"
+                    style="
+                      padding: 0.15rem 0.4rem;
+                      font-size: 0.65rem;
+                      border-radius: 4px;
+                      display: flex;
+                      align-items: center;
+                      gap: 0.2rem;
+                      cursor: pointer;
+                      background: rgba(168, 85, 247, 0.2);
+                      border: 1px solid var(--accent-color);
+                      color: var(--text-primary);
+                      transition: background 0.2s;
+                    "
+                  >
+                    <span>🔄 키워드 새로고침</span>
+                  </button>
+                </div>
+                <div class="tag-pool compact" id="pool-lyrics-keywords">
+                  <!-- Dynamically populated -->
+                </div>
+              </div>
+
+              <div class="lyrics-tab-nav">
+                <button class="lyrics-tab-btn active" id="tab-btn-theme">주제 요약</button>
+                <button class="lyrics-tab-btn" id="tab-btn-full">가사 전문</button>
+                <div
+                  class="lyrics-lang-selector"
+                  id="lyrics-lang-selector"
+                  style="display: none; margin-left: auto; gap: 0.25rem"
+                >
+                  <button class="lyrics-lang-btn active" id="btn-lang-ko">한글</button>
+                  <button class="lyrics-lang-btn" id="btn-lang-en">영어</button>
+                </div>
+              </div>
+
+              <div class="lyrics-output-box">
+                <div id="lyrics-theme-container" class="lyrics-tab-content active">
+                  <span id="lyrics-theme-text"
+                    >위 요소를 선택하고 '가사 주제 생성'을 클릭하세요.</span
+                  >
+                </div>
+                <div id="lyrics-full-container" class="lyrics-tab-content">
+                  <pre id="lyrics-full-text" class="placeholder">
+가사 주제를 생성하면 여기에 실제 가사 전문이 렌더링됩니다.</pre
+                  >
+                </div>
+                <button class="btn-icon-only" id="btn-copy-lyrics" title="복사하기">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Suno Lyrics Meta-Tag Helper -->
+              <div class="suno-tag-helper">
+                <label>⚡ Suno 가사 메타 태그 (클릭 시 복사)</label>
+                <div class="meta-tag-chips">
+                  <button class="meta-chip" data-tag="[Intro]">Intro</button>
+                  <button class="meta-chip" data-tag="[Verse 1]">Verse</button>
+                  <button class="meta-chip" data-tag="[Chorus]">Chorus</button>
+                  <button class="meta-chip" data-tag="[Bridge]">Bridge</button>
+                  <button class="meta-chip" data-tag="[Guitar Solo]">Solo</button>
+                  <button class="meta-chip" data-tag="[Outro]">Outro</button>
+                </div>
+              </div>
+
+              <div class="lyrics-actions">
+                <button class="btn btn-secondary btn-block" id="btn-generate-lyrics">
+                  🔮 가사 주제 생성
+                </button>
+                <button class="btn btn-outline btn-block" id="btn-add-to-playlist-lyrics">
+                  ➕ 트랙에 가사 추가
+                </button>
+                <button class="btn btn-outline btn-block" id="btn-random-lyrics-mood">
+                  🎲 현재 무드 고정 ➔ 소재 랜덤
+                </button>
+                <button class="btn btn-outline btn-block" id="btn-random-lyrics-cat">
+                  🎲 현재 대분류 고정 ➔ 무드/소재 랜덤
+                </button>
+                <button class="btn btn-text" id="btn-random-lyrics">
+                  🎲 전체 완전 무작위 랜덤 조합
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer Information -->
+      <footer class="app-footer-info">
+        <p>
+          💡 <strong>Suno AI 사용 팁</strong>: 스타일 프롬프트 상자에는 악기, 장르, 보컬 특성을 짧은
+          단어 쉼표(,) 구분으로 200자 이내로 적는 것이 가장 효과적입니다. 아티스트 이름(예: "IU
+          스타일", "Bruno Mars")은 저작권 필터에 걸려 작동하지 않으므로, 이 자동 생성기와 같은
+          장르/악기/분위기 태그를 사용해야 합니다.
+        </p>
+        <p class="copyright">
+          &copy; 2026 Suno AI Prompt Wizard. Designed with absolute premium style.
+        </p>
+      </footer>
+    </div>
+
+    <!-- Floating Playlist Drawer -->
+    <div class="playlist-drawer" id="playlist-drawer">
+      <button class="drawer-toggle" id="drawer-toggle" aria-label="플레이리스트 보관함 토글">
+        🎵 플레이리스트 보관함 <span class="badge" id="playlist-badge">0</span>
+      </button>
+      <div class="drawer-content">
+        <div class="drawer-header">
+          <h3>📋 플레이리스트 빌더</h3>
+          <button class="btn-close" id="btn-close-drawer" aria-label="보관함 닫기">×</button>
+        </div>
+        <p class="drawer-desc">
+          기획한 곡의 스타일과 가사를 트랙별로 모아 한 번에 복사/내보내기 하세요.
+        </p>
+
+        <div class="playlist-meta-input">
+          <label for="playlist-title">플레이리스트 제목</label>
+          <input
+            type="text"
+            id="playlist-title"
+            placeholder="플레이리스트 제목 입력..."
+            value="My Suno Playlist"
+          />
+        </div>
+
+        <div class="playlist-tracks" id="playlist-tracks">
+          <p class="empty-text" id="playlist-empty-text">
+            보관함이 비어 있습니다.<br />프롬프트나 가사 영역에서 <strong>'➕ 트랙 추가'</strong>를
+            누르세요!
+          </p>
+          <!-- Dynamically rendered track items -->
+        </div>
+
+        <div class="playlist-actions">
+          <button class="btn btn-secondary btn-block" id="btn-copy-all-tracks">
+            <span>📋 전체 트랙 일괄 복사</span>
+          </button>
+          <button class="btn btn-outline btn-block" id="btn-export-playlist">
+            <span>💾 텍스트 파일 내보내기 (.txt)</span>
+          </button>
+          <button class="btn btn-text" id="btn-clear-playlist">
+            <span>🔥 보관함 비우기</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data (no dependencies) -->
+    <script src="src/data/genres.js"></script>
+    <script src="src/data/artist-presets.js"></script>
+    <script src="src/data/lyrics-database.js"></script>
+    <script src="src/data/lyrics-templates.js"></script>
+    <script src="src/data/lyrics-keywords.js"></script>
+    <script src="src/data/lyrics-vocab.js"></script>
+    <!-- Core state & DOM refs -->
+    <script src="src/core/state.js"></script>
+    <script src="src/core/dom.js"></script>
+    <!-- Utilities -->
+    <script src="src/utils/helpers.js"></script>
+    <!-- Audio engine -->
+    <script src="src/audio/synth.js"></script>
+    <!-- Features -->
+    <script src="src/features/prompt.js"></script>
+    <script src="src/features/lyrics.js"></script>
+    <script src="src/features/playlist.js"></script>
+    <!-- UI -->
+    <script src="src/ui/panels.js"></script>
+    <!-- Entry point (must load last) -->
+    <script src="src/main.js"></script>
+  </body>
+</html>
