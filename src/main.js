@@ -188,6 +188,7 @@ function init() {
   renderArtistPresets();
   initLyricsWizard();
   initResizablePanels();
+  initExclude();
 
   // Restore the previous session from localStorage if present, otherwise start
   // at the default genre/lyrics state.

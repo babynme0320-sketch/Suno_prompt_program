@@ -41,6 +41,7 @@ function saveState() {
       },
       playlist: playlistTracks,
       playlistTitle: playlistTitleInput ? playlistTitleInput.value : '',
+      exclude: excludeInput ? excludeInput.value : '',
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   } catch (e) {
@@ -131,6 +132,12 @@ function restoreState(data) {
   }
   if (data.playlistTitle && playlistTitleInput) {
     playlistTitleInput.value = data.playlistTitle;
+  }
+
+  // --- Exclude styles ---
+  if (excludeInput) {
+    excludeInput.value = data.exclude || '';
+    syncExcludeChips();
   }
 
   return true;

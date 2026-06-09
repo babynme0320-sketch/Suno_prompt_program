@@ -240,6 +240,36 @@
               </div>
             </div>
 
+            <!-- Exclude Styles (Suno v4 "Exclude Styles" 칸에 붙여넣는 용도) -->
+            <div class="exclude-output-container">
+              <div class="output-header">
+                <span class="tag-label">🚫 제외할 스타일 (Suno Exclude Styles)</span>
+                <button class="btn-icon-only" id="btn-copy-exclude" title="제외 목록 복사하기">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+              <input
+                type="text"
+                id="exclude-input"
+                class="exclude-input"
+                placeholder="원치 않는 요소를 쉼표로 구분해 입력 (예: rap, autotune, heavy distortion)"
+              />
+              <div class="exclude-chips" id="exclude-chips">
+                <button class="exclude-chip" data-ex="rap">rap</button>
+                <button class="exclude-chip" data-ex="autotune">autotune</button>
+                <button class="exclude-chip" data-ex="heavy distortion">heavy distortion</button>
+                <button class="exclude-chip" data-ex="spoken word">spoken word</button>
+                <button class="exclude-chip" data-ex="screaming">screaming</button>
+                <button class="exclude-chip" data-ex="electronic drums">electronic drums</button>
+                <button class="exclude-chip" data-ex="lo-fi">lo-fi</button>
+                <button class="exclude-chip" data-ex="male vocals">male vocals</button>
+                <button class="exclude-chip" data-ex="female vocals">female vocals</button>
+              </div>
+            </div>
+
             <!-- Auto-Optimizer Controls -->
             <div class="optimizer-control">
               <label class="toggle-switch" for="toggle-optimizer">
@@ -585,6 +615,7 @@
     <script src="src/features/prompt.js"></script>
     <script src="src/features/lyrics.js"></script>
     <script src="src/features/playlist.js"></script>
+    <script src="src/features/exclude.js"></script>
     <!-- UI -->
     <script src="src/ui/panels.js"></script>
     <!-- Entry point (must load last) -->

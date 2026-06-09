@@ -20,6 +20,10 @@ const toggleRestrained = document.getElementById('toggle-restrained');
 const toggleCalmVerse = document.getElementById('toggle-calm-verse');
 const toggleHumanVocal = document.getElementById('toggle-human-vocal');
 
+const excludeInput = document.getElementById('exclude-input');
+const excludeChips = document.getElementById('exclude-chips');
+const btnCopyExclude = document.getElementById('btn-copy-exclude');
+
 const btnCopy = document.getElementById('btn-copy');
 const btnPreview = document.getElementById('btn-preview');
 const btnRandom = document.getElementById('btn-random');
