@@ -60,6 +60,9 @@ function playVibePreview() {
       electronic: 126,
       acoustic: 80,
       trot: 125,
+      kpop: 120,
+      classical: 90,
+      ambient: 70,
     };
     bpm = defaultBpms[activeGenre] || 95;
   }
@@ -152,6 +155,36 @@ function playVibePreview() {
       ];
       bassNotes = [130.81, 146.83, 164.81, 174.61];
       break;
+    case 'kpop':
+      // Bright C - G - Am - F progression (pop-style rendering)
+      chords = [
+        [261.63, 329.63, 392.0],
+        [392.0, 493.88, 587.33],
+        [440.0, 523.25, 659.25],
+        [349.23, 440.0, 523.25],
+      ];
+      bassNotes = [130.81, 196.0, 220.0, 174.61];
+      break;
+    case 'classical':
+      // Emotive Am - F - C - G progression (ballad-style rendering)
+      chords = [
+        [440.0, 523.25, 659.25],
+        [349.23, 440.0, 523.25],
+        [261.63, 329.63, 392.0],
+        [392.0, 493.88, 587.33],
+      ];
+      bassNotes = [110.0, 87.31, 130.81, 98.0];
+      break;
+    case 'ambient':
+      // Soft maj7-ish voicings, slow and spacious (ballad-style rendering)
+      chords = [
+        [329.63, 392.0, 493.88],
+        [261.63, 329.63, 392.0],
+        [293.66, 349.23, 440.0],
+        [349.23, 440.0, 523.25],
+      ];
+      bassNotes = [82.41, 65.41, 73.42, 87.31];
+      break;
   }
 
   function playStep() {
@@ -167,11 +200,15 @@ function playVibePreview() {
       if (innerStep === 0) {
         playChordTone(chords[chordIndex], now, stepDuration * 3.5, 'triangle', 0.05);
       }
-    } else if (activeGenre === 'ballad') {
+    } else if (
+      activeGenre === 'ballad' ||
+      activeGenre === 'classical' ||
+      activeGenre === 'ambient'
+    ) {
       const notes = chords[chordIndex];
       const noteToPlay = notes[innerStep % notes.length];
       playChordTone([noteToPlay], now, stepDuration * 0.9, 'sine', 0.12);
-    } else if (activeGenre === 'pop') {
+    } else if (activeGenre === 'pop' || activeGenre === 'kpop') {
       playChordTone(chords[chordIndex], now, stepDuration * 0.4, 'triangle', 0.07);
     } else if (activeGenre === 'rock') {
       if (innerStep === 0 || innerStep === 2) {

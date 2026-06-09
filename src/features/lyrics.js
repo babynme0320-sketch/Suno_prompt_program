@@ -55,6 +55,9 @@ const GENRE_LYRIC_STYLE = {
   rock: 'powerful', // 폭발적이고 강렬한 록/메탈
   rnb: 'groovy', // 그루비한 R&B/소울
   hiphop: 'groovy', // 라임과 그루브 중심의 힙합
+  kpop: 'catchy', // 후크 중심의 캐치한 K-pop
+  classical: 'poetic', // 서정적이고 시적인 클래식/오케스트랄
+  ambient: 'poetic', // 잔잔하고 시적인 앰비언트/로파이
 };
 
 function getGenreLyricStyle(genre) {
