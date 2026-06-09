@@ -907,6 +907,60 @@ input:checked + .slider:before {
   color: var(--text-primary);
 }
 
+/* Music-theory hint controls (key / time signature) */
+.theory-control {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.theory-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.theory-field label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.theory-field select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-light);
+  border-radius: 0.5rem;
+  color: var(--text-primary);
+  padding: 0.45rem 1.75rem 0.45rem 0.6rem;
+  font-size: 0.8rem;
+  font-family: var(--font-main);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  background-size: 16px;
+  transition: all var(--transition-fast);
+}
+
+.theory-field select:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 8px var(--secondary-glow);
+}
+
+.theory-field select option {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+}
+
 /* Compact Tag Pool for Lyrics Keywords */
 .tag-pool.compact {
   gap: 0.35rem;

@@ -120,6 +120,10 @@ function compilePrompt() {
       );
     }
 
+    // Music-theory hints (key/scale, time signature) — appended like the toggles.
+    if (selectKey && selectKey.value) parts.push(selectKey.value);
+    if (selectTimeSig && selectTimeSig.value) parts.push(selectTimeSig.value);
+
     return parts.join(', ');
   }
 

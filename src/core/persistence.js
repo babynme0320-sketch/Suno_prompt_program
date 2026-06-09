@@ -42,6 +42,10 @@ function buildSnapshot() {
     playlistTitle: playlistTitleInput ? playlistTitleInput.value : '',
     exclude: excludeInput ? excludeInput.value : '',
     structure: songStructure.slice(),
+    theory: {
+      key: selectKey ? selectKey.value : '',
+      timeSig: selectTimeSig ? selectTimeSig.value : '',
+    },
   };
 }
 
@@ -100,6 +104,12 @@ function restoreState(data) {
     if (toggleRestrained) toggleRestrained.checked = !!data.toggles.restrained;
     if (toggleCalmVerse) toggleCalmVerse.checked = !!data.toggles.calmVerse;
     if (toggleHumanVocal) toggleHumanVocal.checked = !!data.toggles.humanVocal;
+  }
+
+  // Music-theory hints (set before compile so they appear in the prompt).
+  if (data.theory) {
+    if (selectKey) selectKey.value = data.theory.key || '';
+    if (selectTimeSig) selectTimeSig.value = data.theory.timeSig || '';
   }
 
   renderAllOptionPools();

@@ -83,6 +83,10 @@ function init() {
     });
   }
 
+  // Bind music-theory hint selects (compilePrompt persists via saveState)
+  if (selectKey) selectKey.addEventListener('change', compilePrompt);
+  if (selectTimeSig) selectTimeSig.addEventListener('change', compilePrompt);
+
   // Bind auto-optimizer toggle
   toggleOptimizer.addEventListener('change', compilePrompt);
   if (toggleRestrained) {

@@ -19,6 +19,8 @@ const toggleOptimizer = document.getElementById('toggle-optimizer');
 const toggleRestrained = document.getElementById('toggle-restrained');
 const toggleCalmVerse = document.getElementById('toggle-calm-verse');
 const toggleHumanVocal = document.getElementById('toggle-human-vocal');
+const selectKey = document.getElementById('select-key');
+const selectTimeSig = document.getElementById('select-timesig');
 
 const excludeInput = document.getElementById('exclude-input');
 const excludeChips = document.getElementById('exclude-chips');

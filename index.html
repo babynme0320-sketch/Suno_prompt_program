@@ -324,6 +324,37 @@
                 >
               </div>
             </div>
+            <!-- Music theory hints -->
+            <div class="theory-control">
+              <div class="theory-field">
+                <label for="select-key">🎼 조성 / 스케일</label>
+                <select id="select-key">
+                  <option value="">선택 안 함</option>
+                  <option value="major key">메이저 (밝은)</option>
+                  <option value="minor key">마이너 (어두운/감성)</option>
+                  <option value="dorian mode">도리안 모드 (재즈/펑크)</option>
+                  <option value="modal">모달 (몽환/명상)</option>
+                  <option value="bluesy">블루지 (블루스 느낌)</option>
+                  <option value="pentatonic">펜타토닉 (동양적/국악)</option>
+                  <option value="chromatic">크로매틱 (긴장감)</option>
+                </select>
+              </div>
+              <div class="theory-field">
+                <label for="select-timesig">⏱️ 박자 / 리듬 필</label>
+                <select id="select-timesig">
+                  <option value="">선택 안 함</option>
+                  <option value="4/4 time">4/4 (기본 팝/락)</option>
+                  <option value="3/4 waltz time">3/4 왈츠</option>
+                  <option value="6/8 time">6/8 (발라드/블루스)</option>
+                  <option value="5/4 time">5/4 (변박)</option>
+                  <option value="7/8 time">7/8 (변박)</option>
+                  <option value="swing feel">스윙 필</option>
+                  <option value="shuffle rhythm">셔플 리듬</option>
+                  <option value="half-time feel">하프타임 필</option>
+                </select>
+              </div>
+            </div>
+
             <!-- Actions -->
             <div class="action-buttons">
               <button class="btn btn-primary" id="btn-copy" aria-label="프롬프트 복사">
