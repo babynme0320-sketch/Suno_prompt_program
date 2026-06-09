@@ -27,3 +27,6 @@ const manuallySelectedCategories = new Set();
 // Playlist State
 let playlistTracks = [];
 
+// Song Structure Builder State (ordered list of Suno meta tags, e.g. "[Intro]")
+const songStructure = [];
+

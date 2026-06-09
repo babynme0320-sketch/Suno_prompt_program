@@ -52,6 +52,12 @@ const lyricsLangSelector = document.getElementById('lyrics-lang-selector');
 const btnLangKo = document.getElementById('btn-lang-ko');
 const btnLangEn = document.getElementById('btn-lang-en');
 
+// Song Structure Builder DOM
+const structurePalette = document.getElementById('structure-palette');
+const structureList = document.getElementById('structure-list');
+const btnCopyStructure = document.getElementById('btn-copy-structure');
+const btnClearStructure = document.getElementById('btn-clear-structure');
+
 // Playlist DOM
 const playlistDrawer = document.getElementById('playlist-drawer');
 const drawerToggle = document.getElementById('drawer-toggle');

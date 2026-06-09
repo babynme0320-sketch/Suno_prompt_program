@@ -514,6 +514,34 @@
                 </div>
               </div>
 
+              <!-- Song Structure Builder -->
+              <div class="structure-builder">
+                <label>🏗️ 곡 구조 빌더 (태그를 클릭해 순서대로 배치)</label>
+                <div class="structure-palette" id="structure-palette">
+                  <button class="meta-chip" data-tag="[Intro]">Intro</button>
+                  <button class="meta-chip" data-tag="[Verse]">Verse</button>
+                  <button class="meta-chip" data-tag="[Pre-Chorus]">Pre-Chorus</button>
+                  <button class="meta-chip" data-tag="[Chorus]">Chorus</button>
+                  <button class="meta-chip" data-tag="[Post-Chorus]">Post-Chorus</button>
+                  <button class="meta-chip" data-tag="[Bridge]">Bridge</button>
+                  <button class="meta-chip" data-tag="[Hook]">Hook</button>
+                  <button class="meta-chip" data-tag="[Drop]">Drop</button>
+                  <button class="meta-chip" data-tag="[Build]">Build</button>
+                  <button class="meta-chip" data-tag="[Breakdown]">Breakdown</button>
+                  <button class="meta-chip" data-tag="[Guitar Solo]">Guitar Solo</button>
+                  <button class="meta-chip" data-tag="[Instrumental]">Instrumental</button>
+                  <button class="meta-chip" data-tag="[Outro]">Outro</button>
+                  <button class="meta-chip" data-tag="[Fade Out]">Fade Out</button>
+                </div>
+                <ol class="structure-list" id="structure-list"></ol>
+                <div class="structure-actions">
+                  <button class="btn btn-outline btn-sm" id="btn-copy-structure">
+                    📋 구조 복사
+                  </button>
+                  <button class="btn btn-text btn-sm" id="btn-clear-structure">🗑️ 비우기</button>
+                </div>
+              </div>
+
               <div class="lyrics-actions">
                 <button class="btn btn-secondary btn-block" id="btn-generate-lyrics">
                   🔮 가사 주제 생성
@@ -616,6 +644,7 @@
     <script src="src/features/lyrics.js"></script>
     <script src="src/features/playlist.js"></script>
     <script src="src/features/exclude.js"></script>
+    <script src="src/features/structure.js"></script>
     <!-- UI -->
     <script src="src/ui/panels.js"></script>
     <!-- Entry point (must load last) -->
