@@ -40,13 +40,26 @@ function refreshLyricsKeywordsPool(forceKeywords = []) {
 }
 
 /**
- * Maps a genre to its corresponding lyrics style key
+ * Maps a genre to its corresponding lyrics style key.
+ * Every style (poetic/groovy/catchy/powerful/smoky/traditional) supports all
+ * six themes, so each genre is matched to the lyrical tone that best fits it
+ * instead of defaulting everything to "poetic".
  */
+const GENRE_LYRIC_STYLE = {
+  jazz: 'smoky', // 스모키하고 즉흥적인 재즈 감성
+  trot: 'traditional', // 한(恨)과 정서가 짙은 전통 가요풍
+  ballad: 'poetic', // 서정적이고 시적인 발라드
+  acoustic: 'poetic', // 싱어송라이터·포크의 담백한 시적 가사
+  pop: 'catchy', // 후크 중심의 캐치한 팝
+  electronic: 'catchy', // 반복 훅이 강한 EDM
+  rock: 'powerful', // 폭발적이고 강렬한 록/메탈
+  rnb: 'groovy', // 그루비한 R&B/소울
+  hiphop: 'groovy', // 라임과 그루브 중심의 힙합
+};
+
 function getGenreLyricStyle(genre) {
   const g = (genre || '').toLowerCase();
-  if (g === 'jazz') return 'smoky';
-  if (g === 'trot') return 'traditional';
-  return 'poetic';
+  return GENRE_LYRIC_STYLE[g] || 'poetic';
 }
 
 /**
