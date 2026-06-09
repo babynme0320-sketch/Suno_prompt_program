@@ -74,6 +74,14 @@ function init() {
     resetSelections(true);
     showToast('🔄 모든 선택이 초기화되었습니다.');
   });
+  if (btnShare) {
+    btnShare.addEventListener('click', () => {
+      handleCopyToClipboard(
+        buildShareUrl(),
+        '🔗 현재 구성이 담긴 공유 링크가 복사되었습니다!'
+      );
+    });
+  }
 
   // Bind auto-optimizer toggle
   toggleOptimizer.addEventListener('change', compilePrompt);
@@ -191,13 +199,17 @@ function init() {
   initExclude();
   initStructureBuilder();
 
-  // Restore the previous session from localStorage if present, otherwise start
-  // at the default genre/lyrics state.
-  const saved = loadSavedState();
+  // Restore state: a shared URL (#s=...) wins over the saved localStorage
+  // session, which in turn wins over the default genre/lyrics state.
+  const urlState = readStateFromUrl();
+  const saved = urlState || loadSavedState();
   if (!(saved && restoreState(saved))) {
     switchGenre('jazz');
     generateLyricsTheme(); // initial render
   }
+  // A shared link is a one-shot import: clean the address bar so future
+  // refreshes use the (about-to-be-saved) local session instead.
+  if (urlState) clearUrlState();
 
   // Reflect the restored lyrics language + active tab in their controls.
   if (btnLangKo && btnLangEn) {

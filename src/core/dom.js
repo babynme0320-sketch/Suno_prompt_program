@@ -30,6 +30,7 @@ const btnRandom = document.getElementById('btn-random');
 const btnRandomGenre = document.getElementById('btn-random-genre');
 const btnRandomUnselected = document.getElementById('btn-random-unselected');
 const btnReset = document.getElementById('btn-reset');
+const btnShare = document.getElementById('btn-share');
 
 // Lyrics DOM
 const lyricsCategory = document.getElementById('lyrics-category');

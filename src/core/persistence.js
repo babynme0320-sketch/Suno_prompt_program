@@ -16,35 +16,39 @@ function enablePersistence() {
  * points (compilePrompt / renderPlaylist / lyrics changes). Fails silently when
  * storage is unavailable (private mode, quota, file:// sandbox).
  */
+/** Build a plain-object snapshot of the whole app state (used by save + share). */
+function buildSnapshot() {
+  return {
+    v: 1,
+    activeGenre,
+    selectedTags: Object.fromEntries(
+      Object.keys(selectedTags).map((k) => [k, Array.from(selectedTags[k])])
+    ),
+    manualCats: Array.from(manuallySelectedCategories),
+    toggles: {
+      optimizer: toggleOptimizer ? toggleOptimizer.checked : true,
+      restrained: toggleRestrained ? toggleRestrained.checked : false,
+      calmVerse: toggleCalmVerse ? toggleCalmVerse.checked : false,
+      humanVocal: toggleHumanVocal ? toggleHumanVocal.checked : true,
+    },
+    lyrics: {
+      category: selectedLyricsCategory,
+      subcategory: selectedLyricsSubcategory,
+      keywords: Array.from(selectedLyricsKeywords),
+      lang: currentLyricsLang,
+      tab: activeLyricsTab,
+    },
+    playlist: playlistTracks,
+    playlistTitle: playlistTitleInput ? playlistTitleInput.value : '',
+    exclude: excludeInput ? excludeInput.value : '',
+    structure: songStructure.slice(),
+  };
+}
+
 function saveState() {
   if (!persistenceReady) return;
   try {
-    const data = {
-      v: 1,
-      activeGenre,
-      selectedTags: Object.fromEntries(
-        Object.keys(selectedTags).map((k) => [k, Array.from(selectedTags[k])])
-      ),
-      manualCats: Array.from(manuallySelectedCategories),
-      toggles: {
-        optimizer: toggleOptimizer ? toggleOptimizer.checked : true,
-        restrained: toggleRestrained ? toggleRestrained.checked : false,
-        calmVerse: toggleCalmVerse ? toggleCalmVerse.checked : false,
-        humanVocal: toggleHumanVocal ? toggleHumanVocal.checked : true,
-      },
-      lyrics: {
-        category: selectedLyricsCategory,
-        subcategory: selectedLyricsSubcategory,
-        keywords: Array.from(selectedLyricsKeywords),
-        lang: currentLyricsLang,
-        tab: activeLyricsTab,
-      },
-      playlist: playlistTracks,
-      playlistTitle: playlistTitleInput ? playlistTitleInput.value : '',
-      exclude: excludeInput ? excludeInput.value : '',
-      structure: songStructure.slice(),
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(buildSnapshot()));
   } catch (e) {
     /* storage unavailable — ignore */
   }
@@ -149,4 +153,40 @@ function restoreState(data) {
   renderSongStructure();
 
   return true;
+}
+
+// --- Shareable URL: encode the whole snapshot into the location hash ---
+
+// UTF-8 safe base64 (the state contains Korean text).
+function _b64encode(str) {
+  return btoa(unescape(encodeURIComponent(str)));
+}
+function _b64decode(b64) {
+  return decodeURIComponent(escape(atob(b64)));
+}
+
+/** Build a shareable URL whose hash carries the full app state. */
+function buildShareUrl() {
+  const encoded = _b64encode(JSON.stringify(buildSnapshot()));
+  return location.origin + location.pathname + '#s=' + encoded;
+}
+
+/** If the URL hash carries a state payload, decode and return it (else null). */
+function readStateFromUrl() {
+  try {
+    const m = (location.hash || '').match(/[#&]s=([^&]+)/);
+    if (!m) return null;
+    return JSON.parse(_b64decode(decodeURIComponent(m[1])));
+  } catch (e) {
+    return null;
+  }
+}
+
+/** Strip the state payload from the address bar without reloading. */
+function clearUrlState() {
+  try {
+    history.replaceState(null, '', location.origin + location.pathname);
+  } catch (e) {
+    /* ignore */
+  }
 }
