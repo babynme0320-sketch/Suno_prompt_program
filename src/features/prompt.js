@@ -192,6 +192,8 @@ function compilePrompt() {
     outputWarningBox.style.display = 'block';
     outputWarningBox.style.color = 'var(--accent-red)';
   }
+
+  saveState();
 }
 
 /**

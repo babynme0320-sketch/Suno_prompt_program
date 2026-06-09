@@ -134,6 +134,9 @@ function clearPlaylist() {
 }
 
 function renderPlaylist() {
+  // Persist the playlist on every mutation (callers update playlistTracks first).
+  saveState();
+
   // Update badge count
   playlistBadge.innerText = playlistTracks.length;
 

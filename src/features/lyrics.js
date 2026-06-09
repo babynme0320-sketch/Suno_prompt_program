@@ -201,6 +201,7 @@ function initLyricsWizard() {
     updateLyricsSubcategoryOptions();
     refreshLyricsKeywordsPool();
     renderLyricsKeywords();
+    saveState();
   });
 
   // Bind 중분류 변경 시
@@ -209,6 +210,7 @@ function initLyricsWizard() {
     selectedLyricsKeywords.clear();
     refreshLyricsKeywordsPool();
     renderLyricsKeywords();
+    saveState();
   });
 
   // Initialize selectors
@@ -262,6 +264,7 @@ function renderLyricsKeywords() {
         selectedLyricsKeywords.add(keywordObj.eng);
         btn.classList.add('selected');
       }
+      saveState();
     });
 
     if (selectedLyricsKeywords.has(keywordObj.eng)) {
@@ -392,6 +395,7 @@ function generateLyricsTheme() {
     'en'
   );
   updateLyricsFullTextDisplay();
+  saveState();
 }
 
 function updateLyricsFullTextDisplay() {

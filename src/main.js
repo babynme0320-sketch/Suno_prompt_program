@@ -102,6 +102,7 @@ function init() {
       lyricsFullContainer.classList.remove('active');
       lyricsLangSelector.style.display = 'none';
       activeLyricsTab = 'theme';
+      saveState();
     });
 
     tabBtnFull.addEventListener('click', () => {
@@ -111,6 +112,7 @@ function init() {
       lyricsThemeContainer.classList.remove('active');
       lyricsLangSelector.style.display = 'flex';
       activeLyricsTab = 'full';
+      saveState();
     });
   }
 
@@ -120,6 +122,7 @@ function init() {
       btnLangKo.classList.add('active');
       btnLangEn.classList.remove('active');
       updateLyricsFullTextDisplay();
+      saveState();
     });
 
     btnLangEn.addEventListener('click', () => {
@@ -127,6 +130,7 @@ function init() {
       btnLangEn.classList.add('active');
       btnLangKo.classList.remove('active');
       updateLyricsFullTextDisplay();
+      saveState();
     });
   }
 
@@ -168,6 +172,9 @@ function init() {
   btnCopyAllTracks.addEventListener('click', copyAllTracks);
   btnExportPlaylist.addEventListener('click', exportPlaylistToText);
   btnClearPlaylist.addEventListener('click', clearPlaylist);
+  if (playlistTitleInput) {
+    playlistTitleInput.addEventListener('input', saveState);
+  }
 
   // Bind Suno Meta Chips copy
   document.querySelectorAll('.meta-chip').forEach((chip) => {
@@ -181,8 +188,28 @@ function init() {
   renderArtistPresets();
   initLyricsWizard();
   initResizablePanels();
-  switchGenre('jazz');
-  generateLyricsTheme(); // initial render
+
+  // Restore the previous session from localStorage if present, otherwise start
+  // at the default genre/lyrics state.
+  const saved = loadSavedState();
+  if (!(saved && restoreState(saved))) {
+    switchGenre('jazz');
+    generateLyricsTheme(); // initial render
+  }
+
+  // Reflect the restored lyrics language + active tab in their controls.
+  if (btnLangKo && btnLangEn) {
+    btnLangKo.classList.toggle('active', currentLyricsLang === 'ko');
+    btnLangEn.classList.toggle('active', currentLyricsLang === 'en');
+    updateLyricsFullTextDisplay();
+  }
+  if (activeLyricsTab === 'full' && tabBtnFull) {
+    tabBtnFull.click(); // reuse the tab handler to switch panes + show lang selector
+  }
+
+  // From here on, every state change is persisted.
+  enablePersistence();
+  saveState();
 }
 
 document.addEventListener('DOMContentLoaded', init);
