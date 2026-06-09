@@ -470,6 +470,38 @@
               </button>
             </div>
 
+            <!-- Project manager: named slots, export/import, history -->
+            <div class="project-manager">
+              <h3 class="pm-title">💾 프로젝트 & 기록</h3>
+              <div class="pm-row">
+                <input
+                  type="text"
+                  id="project-name"
+                  class="pm-input"
+                  placeholder="프로젝트 이름"
+                />
+                <button class="btn btn-outline btn-sm" id="btn-save-project">저장</button>
+              </div>
+              <div class="pm-row">
+                <select id="project-list" class="pm-select"></select>
+              </div>
+              <div class="pm-row">
+                <button class="btn btn-outline btn-sm" id="btn-load-project">📂 불러오기</button>
+                <button class="btn btn-text btn-sm" id="btn-delete-project">🗑️ 삭제</button>
+              </div>
+              <div class="pm-row">
+                <button class="btn btn-outline btn-sm" id="btn-export-config">
+                  ⬇️ JSON 내보내기
+                </button>
+                <label class="btn btn-outline btn-sm" for="import-file">⬆️ JSON 가져오기</label>
+                <input type="file" id="import-file" accept="application/json" hidden />
+              </div>
+              <details class="pm-history">
+                <summary>🕘 프롬프트 기록</summary>
+                <ul id="history-list" class="history-list"></ul>
+              </details>
+            </div>
+
             <!-- Helper: Interactive Lyrics Theme Builder -->
             <div class="lyrics-helper">
               <h3>💡 가사 주제 아이디어 위자드 (Lyrics Theme)</h3>
@@ -710,6 +742,7 @@
     <script src="src/features/playlist.js"></script>
     <script src="src/features/exclude.js"></script>
     <script src="src/features/structure.js"></script>
+    <script src="src/features/projects.js"></script>
     <!-- UI -->
     <script src="src/ui/panels.js"></script>
     <!-- Entry point (must load last) -->

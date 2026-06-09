@@ -76,3 +76,13 @@ const btnAddToPlaylistLyrics = document.getElementById('btn-add-to-playlist-lyri
 
 const visualizerContainer = document.getElementById('visualizer-container');
 
+// Project manager DOM
+const projectName = document.getElementById('project-name');
+const projectList = document.getElementById('project-list');
+const btnSaveProject = document.getElementById('btn-save-project');
+const btnLoadProject = document.getElementById('btn-load-project');
+const btnDeleteProject = document.getElementById('btn-delete-project');
+const btnExportConfig = document.getElementById('btn-export-config');
+const importFileInput = document.getElementById('import-file');
+const historyList = document.getElementById('history-list');
+

@@ -61,6 +61,7 @@ function init() {
   // Bind main console buttons
   btnCopy.addEventListener('click', () => {
     handleCopyToClipboard(promptOutput.value, '📋 스타일 프롬프트가 복사되었습니다!');
+    recordPromptHistory(promptOutput.value);
   });
   btnPreview.addEventListener('click', playVibePreview);
   btnRandom.addEventListener('click', randomizePrompt);
@@ -202,6 +203,7 @@ function init() {
   initResizablePanels();
   initExclude();
   initStructureBuilder();
+  initProjectManager();
 
   // Restore state: a shared URL (#s=...) wins over the saved localStorage
   // session, which in turn wins over the default genre/lyrics state.
