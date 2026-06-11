@@ -27,6 +27,8 @@ const excludeInput = document.getElementById('exclude-input');
 const excludeChips = document.getElementById('exclude-chips');
 const btnCopyExclude = document.getElementById('btn-copy-exclude');
 
+const themeToggle = document.getElementById('theme-toggle');
+
 const btnCopy = document.getElementById('btn-copy');
 const btnPreview = document.getElementById('btn-preview');
 const btnRandom = document.getElementById('btn-random');
@@ -61,6 +63,7 @@ const structurePalette = document.getElementById('structure-palette');
 const structureList = document.getElementById('structure-list');
 const btnCopyStructure = document.getElementById('btn-copy-structure');
 const btnClearStructure = document.getElementById('btn-clear-structure');
+const btnLongInstrumental = document.getElementById('btn-long-instrumental');
 
 // Playlist DOM
 const playlistDrawer = document.getElementById('playlist-drawer');

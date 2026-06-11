@@ -21,7 +21,11 @@
       "Skill(run:*)",
       "Bash(open \"/Volumes/SK_2TB/CODING/PROGRAM/Suno 프롬프트 제작/0522/음악 프롬프트 자동생성 프로그램/index.html\")",
       "Bash(node -c \"/Volumes/SK_2TB/CODING/PROGRAM/Suno 프롬프트 제작/0522/음악 프롬프트 자동생성 프로그램/src/data/genres.js\")",
-      "Bash(node -c src/data/genres.js)"
+      "Bash(node -c src/data/genres.js)",
+      "Bash(node -c src/core/dom.js)",
+      "Bash(node -c src/main.js)",
+      "Bash(node -c src/features/structure.js)",
+      "Bash(open index.html)"
     ]
   }
 }

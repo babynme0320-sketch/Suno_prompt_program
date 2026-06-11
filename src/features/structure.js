@@ -62,6 +62,44 @@ function clearSongStructure() {
   showToast('🗑️ 곡 구조를 비웠습니다.');
 }
 
+// LONG_INSTRUMENTAL_STRUCTURE lives in core/state.js so prompt.js (the compiler)
+// can append it without depending on this feature file.
+
+// Toggle the long instrumental structure on/off. When on, the structure tags are
+// appended to the compiled style prompt (so they survive in Suno's Instrumental
+// mode, which has no separate lyrics field) and the structure builder is filled.
+function generateLongInstrumental() {
+  longInstrumentalActive = !longInstrumentalActive;
+
+  if (longInstrumentalActive) {
+    songStructure.length = 0;
+    LONG_INSTRUMENTAL_STRUCTURE.forEach((tag) => songStructure.push(tag));
+    renderSongStructure();
+    showToast('🎬 긴 Instrumental 구조가 프롬프트에 추가됐어요! (4~5분 길이 유도)');
+  } else {
+    // Remove the auto-added structure tags from the builder (leave manual ones).
+    for (let i = songStructure.length - 1; i >= 0; i--) {
+      if (LONG_INSTRUMENTAL_STRUCTURE.includes(songStructure[i])) {
+        songStructure.splice(i, 1);
+      }
+    }
+    renderSongStructure();
+    showToast('긴 Instrumental 구조를 프롬프트에서 제거했어요.');
+  }
+
+  updateLongInstrumentalButton();
+  compilePrompt();
+}
+
+// Reflect the active state on the toggle button.
+function updateLongInstrumentalButton() {
+  if (!btnLongInstrumental) return;
+  btnLongInstrumental.classList.toggle('active', longInstrumentalActive);
+  btnLongInstrumental.textContent = longInstrumentalActive
+    ? '✅ 긴 Instrumental 구조 적용됨 (클릭 시 해제)'
+    : '🎬 긴 Instrumental 구조 자동 생성';
+}
+
 function copySongStructure() {
   if (songStructure.length === 0) {
     showToast('⚠️ 먼저 곡 구조를 만들어 주세요.');
@@ -78,5 +116,7 @@ function initStructureBuilder() {
   }
   if (btnCopyStructure) btnCopyStructure.addEventListener('click', copySongStructure);
   if (btnClearStructure) btnClearStructure.addEventListener('click', clearSongStructure);
+  if (btnLongInstrumental) btnLongInstrumental.addEventListener('click', generateLongInstrumental);
+  updateLongInstrumentalButton();
   renderSongStructure();
 }

@@ -3,6 +3,41 @@
 
 // --- 9. Initializer ---
 function init() {
+  // --- Theme toggle (dark/light), persisted in localStorage ---
+  const THEME_KEY = 'sunoPromptWizard.theme';
+  const applyTheme = (theme) => {
+    if (theme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    if (themeToggle) {
+      const icon = themeToggle.querySelector('.theme-icon');
+      const label = themeToggle.querySelector('.theme-label');
+      if (icon) icon.textContent = theme === 'light' ? '☀️' : '🌙';
+      if (label) label.textContent = theme === 'light' ? '라이트' : '다크';
+    }
+  };
+  let currentTheme = 'dark';
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') currentTheme = saved;
+  } catch (e) {
+    /* storage unavailable — default dark */
+  }
+  applyTheme(currentTheme);
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+      try {
+        localStorage.setItem(THEME_KEY, currentTheme);
+      } catch (e) {
+        /* ignore */
+      }
+      applyTheme(currentTheme);
+    });
+  }
+
   // Bind main genre cards with click and Drag-and-Drop sorting
   const genreSelector = document.getElementById('genre-selector');
   let draggedCard = null;

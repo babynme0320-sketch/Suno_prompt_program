@@ -42,6 +42,7 @@ function buildSnapshot() {
     playlistTitle: playlistTitleInput ? playlistTitleInput.value : '',
     exclude: excludeInput ? excludeInput.value : '',
     structure: songStructure.slice(),
+    longInstrumental: longInstrumentalActive,
     theory: {
       key: selectKey ? selectKey.value : '',
       timeSig: selectTimeSig ? selectTimeSig.value : '',
@@ -126,6 +127,10 @@ function restoreState(data) {
     if (selectKey) selectKey.value = data.theory.key || '';
     if (selectTimeSig) selectTimeSig.value = data.theory.timeSig || '';
   }
+
+  // Long instrumental structure flag (set before compile so it appears in prompt).
+  longInstrumentalActive = !!data.longInstrumental;
+  if (typeof updateLongInstrumentalButton === 'function') updateLongInstrumentalButton();
 
   renderAllOptionPools();
   compilePrompt();

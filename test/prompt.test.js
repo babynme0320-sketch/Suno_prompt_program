@@ -27,17 +27,33 @@ test('compiled prompt includes genre, tags, and music-theory hints', () => {
   assert.doesNotMatch(withoutHints, /minor key/, 'cleared hint is gone');
 });
 
-test('auto-trim keeps the prompt within the 200-char limit', () => {
+test('auto-trim keeps the prompt within the 400-char limit', () => {
   const driver = `
     activeGenre = 'pop';
     toggleOptimizer.checked = true;
-    // overload instruments to exceed 200 chars
-    for (let i = 0; i < 40; i++) selectedTags.instruments.add('very-long-instrument-tag-' + i);
+    // overload instruments to exceed 400 chars
+    for (let i = 0; i < 60; i++) selectedTags.instruments.add('very-long-instrument-tag-' + i);
     selectedTags.subgenre.add('synth pop');
     compilePrompt();
     globalThis.__out = { len: promptOutput.value.length, hasGenre: promptOutput.value.includes('pop') };
   `;
   const sb = loadSources(FILES, makeStubs(), [], driver);
-  assert.ok(sb.__out.len <= 200, 'trimmed under 200 chars (was ' + sb.__out.len + ')');
+  assert.ok(sb.__out.len <= 400, 'trimmed under 400 chars (was ' + sb.__out.len + ')');
   assert.equal(sb.__out.hasGenre, true, 'highest-priority genre survives trim');
+});
+
+test('long instrumental structure is appended to the prompt when active', () => {
+  const driver = `
+    activeGenre = 'ambient_clean';
+    longInstrumentalActive = true;
+    compilePrompt();
+    const withStruct = promptOutput.value;
+    longInstrumentalActive = false;
+    compilePrompt();
+    globalThis.__out = { withStruct, withoutStruct: promptOutput.value };
+  `;
+  const sb = loadSources(FILES, makeStubs(), [], driver);
+  assert.match(sb.__out.withStruct, /\[Extended Solo\]/);
+  assert.match(sb.__out.withStruct, /\[Climax\]/);
+  assert.doesNotMatch(sb.__out.withoutStruct, /\[Extended Solo\]/, 'removed when inactive');
 });

@@ -66,8 +66,11 @@ function toggleTag(category, engTag, buttonEl, isSingleSelect) {
   compilePrompt();
 }
 
+// Character budget for the compiled style prompt; auto-trim keeps it under this.
+const PROMPT_CHAR_LIMIT = 400;
+
 /**
- * Priority-based Prompt Compiler and Optimizer (Auto-Trim under 200-char Limit)
+ * Priority-based Prompt Compiler and Optimizer (Auto-Trim under PROMPT_CHAR_LIMIT)
  */
 function compilePrompt() {
   const outputWarningBox = document.getElementById('output-warning');
@@ -120,6 +123,12 @@ function compilePrompt() {
       );
     }
 
+    // Long instrumental structure — appended like the toggles so it always stays
+    // in the prompt and is never auto-trimmed (Suno Instrumental has no lyrics box).
+    if (longInstrumentalActive) {
+      LONG_INSTRUMENTAL_STRUCTURE.forEach((tag) => parts.push(tag));
+    }
+
     // Music-theory hints (key/scale, time signature) — appended like the toggles.
     if (selectKey && selectKey.value) parts.push(selectKey.value);
     if (selectTimeSig && selectTimeSig.value) parts.push(selectTimeSig.value);
@@ -138,10 +147,10 @@ function compilePrompt() {
   let rawPrompt = makePromptString(selectedTags);
 
   // Check if we need to optimize
-  if (toggleOptimizer.checked && rawPrompt.length > 200) {
+  if (toggleOptimizer.checked && rawPrompt.length > PROMPT_CHAR_LIMIT) {
     isTrimmed = true;
 
-    // Trim loop: remove lowest priority elements one by one until length <= 200
+    // Trim loop: remove lowest priority elements one by one until within limit.
     // We loop backwards through the categoriesPriority array (i.e. starting from productionera)
     for (let i = categoriesPriority.length - 1; i >= 1; i--) {
       const catKey = categoriesPriority[i].key;
@@ -157,10 +166,10 @@ function compilePrompt() {
           removedTags.push(removedTag);
 
           rawPrompt = makePromptString(tempState);
-          if (rawPrompt.length <= 200) break;
+          if (rawPrompt.length <= PROMPT_CHAR_LIMIT) break;
         }
       }
-      if (rawPrompt.length <= 200) break;
+      if (rawPrompt.length <= PROMPT_CHAR_LIMIT) break;
     }
     finalPrompt = rawPrompt;
   } else {
@@ -170,7 +179,7 @@ function compilePrompt() {
   // Update textarea
   promptOutput.value = finalPrompt;
   const charLength = finalPrompt.length;
-  charCounter.innerText = `${charLength} / 200자`;
+  charCounter.innerText = `${charLength} / ${PROMPT_CHAR_LIMIT}자`;
 
   // Clear classes
   charCounter.className = 'char-counter';
@@ -178,10 +187,10 @@ function compilePrompt() {
   if (charLength === 0) {
     charCounter.classList.add('safe');
     outputWarningBox.style.display = 'none';
-  } else if (charLength <= 150) {
+  } else if (charLength <= PROMPT_CHAR_LIMIT * 0.75) {
     charCounter.classList.add('safe');
     outputWarningBox.style.display = 'none';
-  } else if (charLength <= 200) {
+  } else if (charLength <= PROMPT_CHAR_LIMIT) {
     charCounter.classList.add('warning');
     if (isTrimmed && removedTags.length > 0) {
       outputWarningBox.innerHTML = `⚙️ <strong>자동 최적화 완료 (Auto-Trim)</strong>: 글자 수 초과로 덜 중요한 태그(${removedTags.join(', ')})가 제외되었습니다.`;
@@ -192,7 +201,7 @@ function compilePrompt() {
     }
   } else {
     charCounter.classList.add('overflow');
-    outputWarningBox.innerHTML = `⚠️ <strong>글자 수 초과!</strong> (${charLength}/200자) 자동 최적화 기능이 꺼져있거나 태그가 너무 많습니다. 일부 태그를 수동으로 해제해주세요.`;
+    outputWarningBox.innerHTML = `⚠️ <strong>글자 수 초과!</strong> (${charLength}/${PROMPT_CHAR_LIMIT}자) 자동 최적화 기능이 꺼져있거나 태그가 너무 많습니다. 일부 태그를 수동으로 해제해주세요.`;
     outputWarningBox.style.display = 'block';
     outputWarningBox.style.color = 'var(--accent-red)';
   }
