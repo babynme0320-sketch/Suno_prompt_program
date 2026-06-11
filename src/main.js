@@ -55,6 +55,7 @@ function init() {
 
     genreSelector.addEventListener('drop', (e) => {
       e.preventDefault();
+      saveState();
     });
   }
 

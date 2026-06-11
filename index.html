@@ -61,16 +61,16 @@
           </h2>
 
           <!-- Artist "Feel" Presets -->
-          <div class="artist-preset-block">
-            <h3 class="artist-preset-title">
+          <details class="artist-preset-block" open>
+            <summary class="artist-preset-title">
               🎤 아티스트 느낌 프리셋 <span class="badge">클릭 시 자동 세팅</span>
-            </h3>
+            </summary>
             <p class="artist-preset-desc">
               좋아하는 가수의 시그니처 느낌을 음색·악기·프로덕션 키워드로 재현합니다. Suno는 가수
               이름을 차단하므로 '느낌'만 반영돼요. (클릭하면 아래 장르·세부 태그가 자동 선택됩니다)
             </p>
             <div class="artist-preset-pool" id="artist-preset-pool"></div>
-          </div>
+          </details>
 
           <div class="genre-grid" id="genre-selector">
             <button
@@ -180,6 +180,66 @@
               <div class="genre-info">
                 <h3>앰비언트/로파이 (Ambient)</h3>
                 <p>아늑한 로파이 비트와 몽환적인 앰비언트 음향</p>
+              </div>
+            </button>
+            <button
+              class="genre-card"
+              draggable="true"
+              data-genre="ambient_clean"
+              id="btn-genre-ambient-clean"
+            >
+              <div class="genre-icon">✨</div>
+              <div class="genre-info">
+                <h3>클린 앰비언트 (Clean Ambient)</h3>
+                <p>로파이 처리 없이 깨끗한 음질의 명상적 음향</p>
+              </div>
+            </button>
+            <button
+              class="genre-card"
+              draggable="true"
+              data-genre="cinematic"
+              id="btn-genre-cinematic"
+            >
+              <div class="genre-icon">🎬</div>
+              <div class="genre-info">
+                <h3>영화음악 (Cinematic Score)</h3>
+                <p>웅장한 에픽 트레일러부터 감동적 언더스코어까지</p>
+              </div>
+            </button>
+            <button
+              class="genre-card"
+              draggable="true"
+              data-genre="ghibli"
+              id="btn-genre-ghibli"
+            >
+              <div class="genre-icon">🌿</div>
+              <div class="genre-info">
+                <h3>지브리/애니 (Ghibli Anime)</h3>
+                <p>히사이시 풍의 향수 어린 피아노와 동화적 오케스트라</p>
+              </div>
+            </button>
+            <button
+              class="genre-card"
+              draggable="true"
+              data-genre="contemporary_classical"
+              id="btn-genre-contemporary-classical"
+            >
+              <div class="genre-icon">🎼</div>
+              <div class="genre-info">
+                <h3>현대 클래식 (Neoclassical)</h3>
+                <p>에이나우디·맥스 리히터 풍의 미니멀 피아노와 현악</p>
+              </div>
+            </button>
+            <button
+              class="genre-card"
+              draggable="true"
+              data-genre="fantasy_epic"
+              id="btn-genre-fantasy-epic"
+            >
+              <div class="genre-icon">⚔️</div>
+              <div class="genre-info">
+                <h3>판타지/게임 (Fantasy Epic)</h3>
+                <p>영웅 판타지부터 켈틱·RPG 전투까지 웅장한 게임 음악</p>
               </div>
             </button>
           </div>

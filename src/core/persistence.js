@@ -46,6 +46,7 @@ function buildSnapshot() {
       key: selectKey ? selectKey.value : '',
       timeSig: selectTimeSig ? selectTimeSig.value : '',
     },
+    genreOrder: Array.from(document.querySelectorAll('.genre-card')).map(card => card.dataset.genre),
   };
 }
 
@@ -81,6 +82,20 @@ function clearSavedState() {
  */
 function restoreState(data) {
   if (!data) return false;
+
+  // --- Restore genre order ---
+  if (data.genreOrder && Array.isArray(data.genreOrder)) {
+    const genreSelector = document.getElementById('genre-selector');
+    if (genreSelector) {
+      const cards = Array.from(document.querySelectorAll('.genre-card'));
+      data.genreOrder.forEach((genreId) => {
+        const card = cards.find(c => c.dataset.genre === genreId);
+        if (card) {
+          genreSelector.appendChild(card);
+        }
+      });
+    }
+  }
 
   // --- Style side (genre, tags, toggles) ---
   if (data.activeGenre && GENRE_DATABASE[data.activeGenre]) {

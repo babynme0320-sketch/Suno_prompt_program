@@ -1796,6 +1796,18 @@ input:checked + .slider:before {
   align-items: center;
   gap: 0.4rem;
   margin: 0 0 0.35rem;
+  cursor: pointer;
+  user-select: none;
+  padding: 0.3rem 0;
+  transition: color 0.2s;
+}
+
+.artist-preset-title:hover {
+  color: var(--accent-primary);
+}
+
+.artist-preset-block[open] .artist-preset-title {
+  margin-bottom: 0.7rem;
 }
 
 .artist-preset-desc {
