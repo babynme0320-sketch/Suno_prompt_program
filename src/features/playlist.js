@@ -163,7 +163,7 @@ function renderPlaylist() {
       <div class="track-header">
         <div class="track-title-info">
           <span class="track-index">${index + 1}</span>
-          <span class="track-genre">${track.genre}</span>
+          <span class="track-genre">${escapeHtml(track.genre)}</span>
         </div>
         <div class="track-actions">
           <button class="btn-track-action move-up" title="위로 이동" ${index === 0 ? 'disabled style="opacity: 0.3; cursor: not-allowed;"' : ''}>
@@ -189,7 +189,7 @@ function renderPlaylist() {
             ? `
           <div class="track-prompt-sec">
             <span class="track-sec-label">Style Prompt</span>
-            <span class="track-sec-content">${track.stylePrompt}</span>
+            <span class="track-sec-content">${escapeHtml(track.stylePrompt)}</span>
           </div>
         `
             : ''
@@ -199,7 +199,7 @@ function renderPlaylist() {
             ? `
           <div class="track-lyrics-sec">
             <span class="track-sec-label">Lyrics Theme</span>
-            <span class="track-sec-content">${track.lyricsTheme}</span>
+            <span class="track-sec-content">${escapeHtml(track.lyricsTheme)}</span>
             ${
               hasLyrics
                 ? `
@@ -209,7 +209,7 @@ function renderPlaylist() {
                   <button class="track-lang-btn ${track.lyricsActiveLang === 'en' ? 'active' : ''}" data-lang="en">영어</button>
                 </div>
                 <button class="btn-text-toggle-lyrics" data-track-id="${track.id}">📝 가사 전문 보기</button>
-                <pre class="track-lyrics-full-content" id="lyrics-content-${track.id}" style="display: none;">${track.lyricsActiveLang === 'en' ? track.lyricsFullEn : track.lyricsFullKo}</pre>
+                <pre class="track-lyrics-full-content" id="lyrics-content-${track.id}" style="display: none;">${escapeHtml(track.lyricsActiveLang === 'en' ? track.lyricsFullEn : track.lyricsFullKo)}</pre>
               </div>
             `
                 : ''
@@ -240,6 +240,7 @@ function renderPlaylist() {
           koBtn.classList.add('active');
           enBtn.classList.remove('active');
           content.innerText = track.lyricsFullKo;
+          saveState();
         });
 
         enBtn.addEventListener('click', (e) => {
@@ -248,6 +249,7 @@ function renderPlaylist() {
           enBtn.classList.add('active');
           koBtn.classList.remove('active');
           content.innerText = track.lyricsFullEn;
+          saveState();
         });
       }
 

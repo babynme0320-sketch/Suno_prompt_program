@@ -11,3 +11,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Build output (regenerate with: npm run build)
+suno-standalone.html

@@ -67,7 +67,7 @@ function toggleTag(category, engTag, buttonEl, isSingleSelect) {
 }
 
 /**
- * Priority-based Prompt Compiler and Optimizer (Auto-Trim under 120 Limit)
+ * Priority-based Prompt Compiler and Optimizer (Auto-Trim under 200-char Limit)
  */
 function compilePrompt() {
   const outputWarningBox = document.getElementById('output-warning');

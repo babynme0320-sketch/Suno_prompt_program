@@ -14,7 +14,8 @@ const poolProductionera = document.getElementById('pool-productionera');
 
 const promptOutput = document.getElementById('prompt-output');
 const charCounter = document.getElementById('char-counter');
-const outputWarning = document.getElementById('output-warning');
+// Note: the output-warning box is looked up on demand inside compilePrompt()
+// rather than cached here, so it stays resolvable in the headless tests.
 const toggleOptimizer = document.getElementById('toggle-optimizer');
 const toggleRestrained = document.getElementById('toggle-restrained');
 const toggleCalmVerse = document.getElementById('toggle-calm-verse');

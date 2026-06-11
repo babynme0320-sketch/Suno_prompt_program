@@ -1,6 +1,20 @@
 // Generic helpers: array shuffle, clipboard/toast, drag positioning.
 // Extracted from the original monolithic app.js (behaviour unchanged).
 
+/**
+ * Escape a string for safe interpolation into innerHTML. User-controlled values
+ * (playlist tracks, lyrics) can arrive via shared #s= links or JSON import, so
+ * any field rendered through innerHTML must pass through this first.
+ */
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function shuffleArray(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
